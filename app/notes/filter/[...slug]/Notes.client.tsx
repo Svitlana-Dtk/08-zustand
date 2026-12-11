@@ -9,11 +9,10 @@ import { useDebouncedCallback } from 'use-debounce';
 
 import { fetchNotes } from '@/lib/api';
 
-import NoteList from '@/./components/NoteList/NoteList';
-import SearchBox from '@/./components/SearchBox/SearchBox';
-import Pagination from '@/./components/Pagination/Pagination';
-import Modal from '@/./components/Modal/Modal';
-import NoteForm from '@/./components/NoteForm/NoteForm';
+import NoteList from '@/components/NoteList/NoteList';
+import SearchBox from '@/components/SearchBox/SearchBox';
+import Pagination from '@/components/Pagination/Pagination';
+import Link from 'next/link';
 
 import css from './NotesPage.module.css';
 
@@ -25,7 +24,6 @@ export default function NotesClient({ tag }: NotesClientProps) {
   const [searchText, setSearchText] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [page, setPage] = useState(1);
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Отложенный поиск
   const debouncedSearch = useDebouncedCallback((value: string) => {
@@ -59,9 +57,9 @@ export default function NotesClient({ tag }: NotesClientProps) {
           <Pagination pageCount={totalPages} currentPage={page} onPageChange={setPage} />
         )}
 
-        <button className={css.button} onClick={() => setIsModalOpen(true)}>
+        <Link href='/notes/action/create' className={css.button}>
           Create note +
-        </button>
+        </Link>
       </header>
 
       <main>
@@ -71,12 +69,6 @@ export default function NotesClient({ tag }: NotesClientProps) {
 
         {!isLoading && notes.length > 0 && <NoteList notes={notes} />}
       </main>
-
-      {isModalOpen && (
-        <Modal onClose={() => setIsModalOpen(false)}>
-          <NoteForm onCancel={() => setIsModalOpen(false)} />
-        </Modal>
-      )}
     </div>
   );
 }
