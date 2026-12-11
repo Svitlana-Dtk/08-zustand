@@ -44,14 +44,13 @@ export default function NoteForm() {
     },
   });
 
-  // const handleSubmit = (formData: FormData) => {
-  //   const values: CreateNoteData = {
-  //     title: formData.get('title') as string,
-  //     content: formData.get('content') as string,
-  //     tag: formData.get('tag') as CreateNoteData['tag'],
-  //   };
   const handleSubmit = (formData: FormData) => {
-    const values = Object.fromEntries(formData) as unknown as CreateNoteData;
+    const values: CreateNoteData = {
+      title: String(formData.get('title') ?? ''),
+      content: String(formData.get('content') ?? ''),
+      tag: String(formData.get('tag') ?? 'Todo') as CreateNoteData['tag'],
+    };
+
     mutate(values);
   };
 
