@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: '404 - Page not found | NoteHub',
     description: 'This page does not exist or has been moved.',
-    url: 'https://notehub.com/',
+    url: 'https://08-zustand-plum-omega.vercel.app/',
     siteName: 'NoteHub',
     images: [
       {

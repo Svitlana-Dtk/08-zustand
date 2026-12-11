@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      url: `https://notehub.com/notes/filter/${slug.join('/')}`,
+      url: `https://08-zustand-plum-omega.vercel.app/${slug.join('/')}`,
       siteName: 'NoteHub',
       images: [
         {
